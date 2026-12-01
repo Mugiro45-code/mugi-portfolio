@@ -546,10 +546,12 @@ a { color: inherit; }
   .strip-item { aspect-ratio: 4 / 3; }
   .hero-top { grid-template-columns: 1fr auto; }
   .hero-top nav { display: none; }
+  .hero-line { margin-bottom: 28px; line-height: 1.45; color: var(--muted); }
   .hero-line .part { display: block; }
+  .hero-line .part:first-child { color: var(--ink); }
   .hero-line .dot { display: none; }
   .hero-name { font-size: 19vw; }
-  .hero-actions { flex-direction: column; gap: 18px; }
+  .hero-actions { flex-direction: column; gap: 26px; margin-top: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
