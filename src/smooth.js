@@ -3,6 +3,15 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
+// Phones show and hide the address bar while scrolling; don't re-measure for that.
+ScrollTrigger.config({ ignoreMobileResize: true });
+
+let lenisRef = null;
+// Scroll to a pixel position through Lenis when it is running, so two scrollers never fight.
+export function scrollToY(y, { immediate = false, duration = 1.2 } = {}) {
+  if (lenisRef) lenisRef.scrollTo(y, { immediate, duration, force: true });
+  else window.scrollTo({ top: y, behavior: immediate ? 'auto' : 'smooth' });
+}
 
 // Smooth scroll on GSAP's clock, so ScrollTrigger and Lenis never disagree.
 export function initSmooth() {
@@ -14,11 +23,14 @@ export function initSmooth() {
     if (h === lastH) return;
     lastH = h;
     clearTimeout(t);
-    t = setTimeout(() => ScrollTrigger.refresh(), 150);
+    // wait until scrolling has stopped, so a re-measure never moves the page mid-scroll
+    const later = () => { if (lenisRef?.isScrolling) t = setTimeout(later, 200); else ScrollTrigger.refresh(); };
+    t = setTimeout(later, 250);
   });
   ro.observe(document.body);
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => { ro.disconnect(); clearTimeout(t); };
-  const lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
+  const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 });
+  lenisRef = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   const tick = (t) => lenis.raf(t * 1000);
   gsap.ticker.add(tick);
@@ -39,5 +51,6 @@ export function initSmooth() {
     gsap.ticker.remove(tick);
     document.removeEventListener('click', onClick);
     lenis.destroy();
+    lenisRef = null;
   };
 }

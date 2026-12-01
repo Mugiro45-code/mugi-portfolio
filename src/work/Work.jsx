@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { projects } from './projects.js';
 import { Scene } from './Devices.jsx';
+import { scrollToY } from '../smooth.js';
 gsap.registerPlugin(ScrollTrigger);
 
 const N = projects.length;
@@ -44,8 +45,6 @@ export default function Work() {
         trigger: root.current,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: reduced ? false : 0.5,
-        snap: reduced || N < 2 ? false : { snapTo: 1 / SPAN, duration: { min: 0.3, max: 0.8 }, delay: 0.12, ease: 'power2.inOut' },
         onUpdate: (self) => position(self.progress),
         onRefresh: (self) => position(self.progress),
       });
@@ -90,7 +89,7 @@ export default function Work() {
       if (!items[1]) return;
       const step = items[1].offsetLeft - items[0].offsetLeft;
       const perItem = (st.current.end - st.current.start) / SPAN;
-      window.scrollTo(0, startY - (dx / step) * perItem);
+      scrollToY(startY - (dx / step) * perItem, { immediate: true });
     };
     const up = (e) => { dragging = false; try { strip.releasePointerCapture(e.pointerId); } catch { /* not captured */ } };
     const click = (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } };
@@ -109,7 +108,7 @@ export default function Work() {
   const goTo = (i) => {
     const s = st.current;
     if (!s) return;
-    window.scrollTo({ top: s.start + (s.end - s.start) * (i / SPAN) + 1, behavior: 'smooth' });
+    scrollToY(s.start + (s.end - s.start) * (i / SPAN) + 1);
   };
 
   useEffect(() => {

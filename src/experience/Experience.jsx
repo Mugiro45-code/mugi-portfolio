@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { experience } from '../data.js';
+import { scrollToY } from '../smooth.js';
 gsap.registerPlugin(ScrollTrigger);
 
 // Oldest first, so scrolling moves forward in time.
@@ -36,16 +37,10 @@ export default function Experience() {
     const ctx = gsap.context(() => {
       // the progress line eases toward the scroll instead of jumping with it
       const fillTo = gsap.quickTo(fill.current, 'scaleX', { duration: 0.6, ease: 'power3.out' });
-      // snapping helps with a wheel; on touch screens it fights the finger, so leave it off there
-      const touch = window.matchMedia('(pointer: coarse)').matches;
       st.current = ScrollTrigger.create({
         trigger: root.current,
         start: 'top top',
         end: 'bottom bottom',
-        snap: reduced || touch || N < 2 ? false : {
-          snapTo: 1 / SPAN, directional: true, inertia: false,
-          duration: { min: 0.5, max: 1.1 }, delay: 0.25, ease: 'power3.inOut',
-        },
         onUpdate: (self) => {
           fillTo(self.progress);
           const next = Math.min(N - 1, Math.max(0, Math.round(self.progress * SPAN)));
@@ -64,7 +59,7 @@ export default function Experience() {
 
   const goTo = (i) => {
     const s = st.current;
-    if (s) window.scrollTo({ top: s.start + (s.end - s.start) * (i / SPAN) + 1, behavior: 'smooth' });
+    if (s) scrollToY(s.start + (s.end - s.start) * (i / SPAN) + 1);
   };
 
   const x = items[active];
