@@ -314,7 +314,7 @@ a { color: inherit; }
 .exp-year { align-self: center; }
 .odo { margin: 0; display: flex; font-weight: 300; letter-spacing: -0.06em; line-height: 1; font-size: clamp(6rem, 21vw, 22rem); margin-left: -0.05em; font-variant-numeric: tabular-nums; }
 .odo-col { display: inline-block; height: 1em; overflow: hidden; }
-.odo-strip { display: flex; flex-direction: column; transition: transform 1s var(--ease); }
+.odo-strip { display: flex; flex-direction: column; transition: transform 1.1s var(--ease); will-change: transform; }
 .odo-strip span { height: 1em; display: block; }
 .exp-to { margin: clamp(8px, 1.5vw, 20px) 0 0; display: flex; align-items: center; gap: 14px; font-size: clamp(1.25rem, 1rem + 1vw, 2rem); font-weight: 300; letter-spacing: -0.02em; }
 .exp-to span { color: var(--muted); }
@@ -328,7 +328,8 @@ a { color: inherit; }
 .exp-count { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: var(--muted); font-variant-numeric: tabular-nums; }
 .exp-org { margin: 0; font-weight: 300; letter-spacing: -0.05em; line-height: 0.95; font-size: clamp(2.5rem, 1rem + 4.4vw, 5.5rem); }
 .exp-org .wt-mask { margin-right: 0.22em; }
-.exp-role, .exp-text { animation: expFade .8s var(--ease) both; }
+.exp-role, .exp-text { animation: expFade .9s var(--ease) both; }
+.exp-stage { contain: layout paint; }
 .exp-role { margin: clamp(14px, 1.6vw, 22px) 0 0; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); font-weight: 500; letter-spacing: -0.01em; animation-delay: .12s; }
 .exp-text { margin: 14px 0 0; max-width: 44ch; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem); line-height: 1.5; color: var(--muted); animation-delay: .2s; }
 @keyframes expFade { from { opacity: 0; transform: translateY(16px); } }

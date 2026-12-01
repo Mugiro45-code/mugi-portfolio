@@ -34,14 +34,22 @@ export default function Experience() {
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ctx = gsap.context(() => {
+      // the progress line eases toward the scroll instead of jumping with it
+      const fillTo = gsap.quickTo(fill.current, 'scaleX', { duration: 0.6, ease: 'power3.out' });
+      // snapping helps with a wheel; on touch screens it fights the finger, so leave it off there
+      const touch = window.matchMedia('(pointer: coarse)').matches;
       st.current = ScrollTrigger.create({
         trigger: root.current,
         start: 'top top',
         end: 'bottom bottom',
-        snap: reduced || N < 2 ? false : { snapTo: 1 / SPAN, duration: { min: 0.3, max: 0.8 }, delay: 0.12, ease: 'power2.inOut' },
+        snap: reduced || touch || N < 2 ? false : {
+          snapTo: 1 / SPAN, directional: true, inertia: false,
+          duration: { min: 0.5, max: 1.1 }, delay: 0.25, ease: 'power3.inOut',
+        },
         onUpdate: (self) => {
-          gsap.set(fill.current, { scaleX: self.progress });
-          setActive(Math.min(N - 1, Math.max(0, Math.round(self.progress * SPAN))));
+          fillTo(self.progress);
+          const next = Math.min(N - 1, Math.max(0, Math.round(self.progress * SPAN)));
+          setActive((cur) => (cur === next ? cur : next));
         },
       });
       if (!reduced) {
