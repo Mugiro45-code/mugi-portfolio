@@ -539,7 +539,7 @@ a { color: inherit; }
 @media (max-width: 767px) {
   .work-side, .work-time { display: none; }
   .work-head { grid-template-columns: 1fr auto; }
-  .work-title { top: 46%; }
+  .work-title { top: auto; bottom: calc(56px + 10vh + 28px); }
   .strip { width: 86vw; height: 10vh; bottom: 56px; }
   .work-hint { display: none; }
   .work-count { bottom: 18px; right: 50%; translate: 50% 0; }
