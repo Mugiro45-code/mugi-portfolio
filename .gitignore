@@ -1,0 +1,19 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# local tool and design-scratch folders
+.claude/
+.taste-skill/
+design-refs/
+
+# private reference material: certificates and original photo edits stay local
+reference/Images/
+reference/work-edited/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
